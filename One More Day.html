@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>One More Day</title>
+<style>
+:root{--bg:#e8eef5;--card:#f8fbff;--ink:#1f2a3d;--soft:#5d6b82;--accent:#b5533c;--glow:#e3ecf7;--line:#cbd7e6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1220;--card:#151c30;--ink:#e9eef8;--soft:#98a5c0;--accent:#f0a58f;--glow:#222c47;--line:#2a3555}}
+:root[data-theme="dark"]{--bg:#0d1220;--card:#151c30;--ink:#e9eef8;--soft:#98a5c0;--accent:#f0a58f;--glow:#222c47;--line:#2a3555}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:Helvetica,"Helvetica Neue",Arial,sans-serif;display:flex;align-items:center;justify-content:center;padding:16px}
+main{width:100%;max-width:640px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 24px;box-shadow:0 10px 40px rgba(0,0,0,.18)}
+.emoji{font-size:56px;text-align:center;margin:0 0 6px}
+h1{font-size:1.8rem;font-weight:bold;text-align:center;margin:.2em 0}
+h2{font-size:1rem;color:var(--soft);font-weight:normal;text-align:center;margin:0 0 1em;letter-spacing:.05em}
+p{font-size:1.15rem;line-height:1.8;margin:.6em 0}
+.cover p{text-align:center;color:var(--soft);font-size:1rem}
+.fade{animation:f .6s ease}
+@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+a.link{color:var(--accent);border-bottom:2px dotted var(--accent);cursor:pointer;text-decoration:none;font-weight:normal}
+a.link:hover,a.link:focus{background:var(--glow);outline:none}
+.note{margin-top:14px;padding:12px 14px;background:var(--glow);border-left:4px solid var(--accent);border-radius:8px;font-size:1rem;line-height:1.5;display:none}
+.note.show{display:block}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:24px}
+button{font:inherit;font-size:1rem;padding:10px 20px;border-radius:999px;border:2px solid var(--accent);background:transparent;color:var(--ink);cursor:pointer}
+button.primary{background:var(--accent);color:#1b1a33;font-weight:normal}
+button:disabled{opacity:.3;cursor:default}
+.dots{font-size:.85rem;color:var(--soft)}
+.logo{display:block;width:170px;max-width:60%;margin:0 auto 12px}
+.trail{display:block;width:100%;border-radius:12px;margin-top:14px}
+.sm{max-width:240px;margin-left:auto;margin-right:auto}
+.sw{position:relative;height:340px;overflow:hidden;perspective:300px;border-radius:12px;background:#000 radial-gradient(#fff 1px,transparent 1.6px) 0 0/53px 53px}
+.blue{position:absolute;left:0;right:0;top:42%;text-align:center;color:#4aa8ff;font-size:1.1rem;padding:0 16px;opacity:0;animation:blue 2s forwards}
+@keyframes blue{0%{opacity:0}30%,75%{opacity:1}100%{opacity:0}}
+.logo2{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:bold;font-style:italic;font-size:2.6rem;line-height:1;text-transform:uppercase;color:transparent;-webkit-text-stroke:2px #ffb000;opacity:0;animation:shrink 2.6s 1.8s ease-in forwards}
+@keyframes shrink{0%{opacity:1;transform:scale(1.8)}100%{opacity:0;transform:scale(.1)}}
+.crawl{position:absolute;top:100%;left:14%;right:14%;transform-origin:50% 0;transform:rotateX(25deg);color:#ffb000;text-align:justify;text-transform:uppercase;font-style:italic;animation:crawl 6.2s 4s linear forwards}
+.crawl h3{text-align:center;font-size:1.2rem;margin:0 0 .8em}
+.crawl p{font-size:1rem;line-height:1.5;margin:0 0 .8em;font-weight:bold}
+@keyframes crawl{to{top:-120%}}
+.wait{display:block;text-align:center;margin:16px auto 0;color:var(--accent);border-bottom:2px dotted var(--accent);width:fit-content;cursor:pointer;opacity:0;pointer-events:none;transition:opacity 1s}
+.wait.on{opacity:1;pointer-events:auto;animation:glow 1.6s ease-in-out infinite}
+@keyframes glow{50%{text-shadow:0 0 10px var(--accent)}}
+.tv{position:relative;height:340px;border-radius:18px;overflow:hidden;background:#000;box-shadow:inset 0 0 60px rgba(0,0,0,.8);animation:tvj .2s steps(2) infinite}
+.tv::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 1px,transparent 1px 3px),radial-gradient(transparent 55%,rgba(0,0,0,.6));pointer-events:none}
+.bars{position:absolute;inset:0 0 33% 0;background:linear-gradient(90deg,#bbb 0 14.3%,#bb0 0 28.6%,#0bb 0 42.9%,#0b0 0 57.2%,#b0b 0 71.5%,#b00 0 85.8%,#00b 0)}
+.tvt{position:absolute;left:0;right:0;bottom:0;height:33%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#000;color:#fff}
+.bars,.tvt{animation:tvin 1.9s steps(1) forwards}
+.tvt span{font-size:2.4rem;font-weight:bold;letter-spacing:.06em;text-shadow:3px 0 #f00,-3px 0 #0ff}
+.tvt small{margin-top:6px;font-size:.9rem;letter-spacing:.04em;color:#6f6;text-align:center;padding:0 16px}
+.nz{position:absolute;inset:-60px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");animation:nzo 1.9s forwards,nzs .15s steps(1) infinite}
+.roll{position:absolute;left:0;right:0;height:70px;background:linear-gradient(transparent,rgba(255,255,255,.22),transparent);animation:rl 1.1s linear infinite}
+@keyframes tvin{0%{opacity:0}25%{opacity:1}}
+@keyframes nzo{0%,25%{opacity:1}40%{opacity:.4}100%{opacity:.5}}
+@keyframes nzs{0%{background-position:0 0}25%{background-position:-40px 30px}50%{background-position:30px -50px}75%{background-position:-20px -20px}100%{background-position:50px 20px}}
+@keyframes rl{from{top:-70px}to{top:100%}}
+@keyframes tvj{0%{transform:translateX(0)}50%{transform:translateX(3px) skewX(.6deg)}100%{transform:translateX(-2px)}}
+.mute{display:block;text-align:center;margin-top:10px;font-size:.8rem;color:var(--soft);cursor:pointer}
+body{overflow-x:hidden}
+main{position:relative;z-index:2}
+.flake{position:fixed;top:-30px;z-index:5;pointer-events:none;color:#fff;text-shadow:0 0 4px #6f86ad;opacity:.9;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.flake,.fade{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <div id="page"></div>
+  <div class="note" id="note" role="status"></div>
+  <nav>
+    <button id="back">← Back</button>
+    <span class="dots" id="count"></span>
+    <button id="next" class="primary">Next →</button>
+  </nav>
+</main>
+<script>
+var reads=0;
+var pages=[
+{cover:true,emoji:"",title:"One More Day",sub:"Short story by Aryananda Kayleen Abdalla",text:"Click Next to turn the page. Click the glowing words to open a small note. If you finish, read it again. The story may not be the same."},
+{emoji:"🏘️",text:"In a small village in the middle of Nashville, far far away from the city, when someone dies, they get one more day. One ordinary day with the people they love. They can talk, walk, eat, and be hugged. But there is one rule: they must never find out. If they do, they [[disappear|Nobody in town knows where they go. The old people only say, “They are not taken. They just stop being able to stay.”]].",alt:"In a small village in the middle of Nashville, far far away from the city, when someone dies, they get one more day. One ordinary day with the people they love. They can talk, walk, eat, and be hugged. But there is one rule: they must never find out. I knew this rule well. I just never thought it was about me."},
+{emoji:"🪞",text:"That morning, Mom covered every [[mirror|The mirrors, the glass in the windows, even the shiny kettle. Anything that can show a face was wrapped in cloth. The dead have no reflection, and if they saw that, they would know. So families hide every reflection, to keep the dead from finding out too early.]] in the house with bedsheets. Dad turned every spoon face down. I helped them. It was for my little sister, Mina, who fell through the ice at Miller Pond yesterday.",alt:"That morning, Mom covered every [[mirror|The mirrors, the glass in the windows, even the shiny kettle. Anything that can show a face was wrapped in cloth. The dead have no reflection, and if they saw that, they would know. So families hide every reflection, to keep the dead from finding out too early.]] in the house with bedsheets. Dad turned every spoon face down. I thought I was helping them for Mina’s sake. They were doing it for mine."},
+{emoji:"🥞",text:"Mom made pancakes and her smile was too wide, like it was holding up a heavy door. Dad stared at us, like he was trying to memorize our faces for one last day.",alt:"Mom made [[pancakes|Chocolate chip, the way I like them. Mina does not even like chocolate chips. I noticed this, but I let it go. Mom was not cooking for Mina. She was cooking for me.]] and her smile was too wide, like it was holding up a heavy door. Dad stared at us, like he was trying to memorize our faces for one last day. It was not only Mina’s face he was saving. It was mine."},
+{emoji:"🧣",text:"After breakfast Mina took my sleeve. “Walk with me,” she said. “Just walk around. Like we used to.” Her nose was red and her eyes were already shiny. I said yes. I would have said yes to anything."},
+{emoji:"",snow:1,text:"We walked through the white fields for a long time. I told her silly stories and she laughed in the wrong places. Once I looked back, and the snow behind us was very quiet.",alt:"We walked through the white fields for a long time. I told her silly stories and she laughed in the wrong places. Once I looked back, and the [[snow behind us|The footprints were never mine. I never noticed this at first.]] was very quiet. I did not look again."},
+{emoji:"🌅",text:"The sun began to go down. Mina stopped talking. Then she ran, fast and straight, toward Miller Pond. My heart dropped. If she looks into the frozen pond, I thought, she will see herself and she will know. She will see that she is gone. I ran after her and shouted her name."},
+{emoji:"",pond:1,text:"She stopped right at the edge. I was ready to catch her, or to say anything that would make her turn around. But Mina did not look afraid. She looked down at the frozen pond, and she started to cry. “This is where you saved me,” she whispered."},
+{emoji:"",pond:2,text:"I looked down too. Where the ice had broken yesterday, it had frozen again, smooth and dark like glass. In it [[there was a girl in a red hat|@reflect]], crying. Next to her there was nobody. I looked for a long time, but nobody was there. Then I remembered the cold, the crack, her hand in mine. I had pushed her up onto the ice. And the ice had never let me out."},
+{emoji:"🤍",text:"I was not afraid. Maybe I should have been, but my family had given me a whole day of pancakes and walking and soft voices, and that was enough. Mina turned and threw her arms around me. She held on hard, like she could keep me from going. “Thank you,” I told her. The last light slid off the snow, and the footprints stayed behind me, empty."},
+{emoji:"🕯️",title:"The End",text:"At home, Mom and Dad took the sheets off the mirrors, one by one. In every glass, there was only the room, and a girl in a red hat, and the place where I used to be. [[Read again|If you read it again, look at the pancakes and the snow.]].",last:true}
+];
+function logo(){return '<svg class="logo" viewBox="0 0 200 150" role="img" aria-label="A family picture of four people"><rect x="4" y="4" width="192" height="142" rx="8" fill="#8a5a3c"/><rect x="12" y="12" width="176" height="126" rx="4" fill="#f3e6cf"/><rect x="38" y="64" width="28" height="61" rx="8" fill="#3e5c76"/><circle cx="52" cy="52" r="11" fill="#e8b88f"/><path d="M41 52a11 11 0 0 1 22 0z" fill="#3a2a22"/><rect x="78" y="89" width="20" height="36" rx="7" fill="#e08a2e"/><circle cx="88" cy="80" r="9" fill="#e8b88f"/><path d="M79 80a9 9 0 0 1 18 0z" fill="#3a2a22"/><rect x="113" y="65" width="26" height="60" rx="10" fill="#b5533c"/><circle cx="126" cy="54" r="12" fill="#2c2018"/><circle cx="126" cy="55" r="10" fill="#e8b88f"/><rect x="151" y="94" width="18" height="31" rx="6" fill="#d9444f"/><circle cx="160" cy="86" r="8" fill="#e8b88f"/><path d="M152 86a8 8 0 0 1 16 0z" fill="#c62f3b"/><circle cx="160" cy="77" r="3" fill="#fff"/></svg>'}
+function trail(){var s='<svg class="trail" viewBox="0 0 400 190" role="img" aria-label="A snow field at dusk with a line of small boot prints"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b79a8"/><stop offset="1" stop-color="#f2b38f"/></linearGradient></defs><rect width="400" height="190" fill="url(#sk)"/><circle cx="320" cy="60" r="16" fill="#ffe3b0"/><rect y="72" width="400" height="118" fill="#e9f0fa"/>',n=[.5,.3,.15,.07];for(var k=0;k<9;k++){var x=30+k*40,ym=k%2?152:140,yn=k%2?114:102;s+='<g fill="#8fa3c4"><ellipse cx="'+(x+8)+'" cy="'+ym+'" rx="7" ry="5"/><ellipse cx="'+(x-6)+'" cy="'+ym+'" rx="5" ry="4.5"/></g>';if(k<4)s+='<g fill="#8fa3c4" opacity="'+n[k]+'"><ellipse cx="'+(x+8)+'" cy="'+yn+'" rx="7" ry="5"/><ellipse cx="'+(x-6)+'" cy="'+yn+'" rx="5" ry="4.5"/></g>'}return s+'</svg>'}
+function reflect(){return '<svg class="trail sm" viewBox="0 0 400 240" role="img" aria-label="Close-up of the ice. A crying girl in a red hat is reflected in it, and the space next to her is empty."><defs><linearGradient id="ic2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16263f"/><stop offset="1" stop-color="#3f6288"/></linearGradient><filter id="rf"><feGaussianBlur stdDeviation="1"/></filter></defs><rect width="400" height="240" fill="url(#ic2)"/><path d="M0 60L400 40M0 120L400 105M0 190L400 175" stroke="#fff" stroke-opacity=".08" stroke-width="6" fill="none"/><g filter="url(#rf)" opacity=".92"><path d="M186 240C186 192 214 178 250 178s64 14 64 62z" fill="#b8323f"/><rect x="238" y="160" width="24" height="24" fill="#d9a77d"/><ellipse cx="250" cy="136" rx="35" ry="41" fill="#2c2018"/><ellipse cx="250" cy="140" rx="28" ry="33" fill="#e8b88f"/><path d="M213 120C211 72 289 72 287 120Q250 106 213 120z" fill="#d9444f"/><rect x="211" y="112" width="78" height="15" rx="7" fill="#f3e6cf"/><circle cx="250" cy="67" r="10" fill="#fff"/><ellipse cx="239" cy="140" rx="3" ry="4" fill="#2c2018"/><ellipse cx="261" cy="140" rx="3" ry="4" fill="#2c2018"/><path d="M239 146q-3 10 0 18M261 146q3 10 0 18" stroke="#a8d8ff" stroke-width="2" fill="none"/><path d="M243 161q7-5 14 0" stroke="#8a4a3a" stroke-width="2" fill="none"/><circle cx="232" cy="150" r="5" fill="#e87a7a" opacity=".4"/><circle cx="268" cy="150" r="5" fill="#e87a7a" opacity=".4"/></g><path d="M0 100L400 90M0 150L400 140M0 205L400 196" stroke="#cfe6f7" stroke-opacity=".12" stroke-width="2"/><ellipse cx="110" cy="130" rx="38" ry="8" fill="#fff" opacity=".07"/><path d="M30 20l40 30-12 24M360 200l-30-24 10-18" stroke="#9fc3e0" stroke-opacity=".5" stroke-width="1.5" fill="none"/></svg>'}
+function pond(r){var s='<svg class="trail" viewBox="0 0 400 190" role="img" aria-label="A frozen pond at dusk"><defs><linearGradient id="sk2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f6f9f"/><stop offset="1" stop-color="#f2b38f"/></linearGradient><linearGradient id="ic" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8ecfa"/><stop offset="1" stop-color="#8fb6d9"/></linearGradient></defs><rect width="400" height="190" fill="url(#sk2)"/><circle cx="330" cy="58" r="15" fill="#ffe3b0"/><rect y="84" width="400" height="106" fill="#e9f0fa"/><ellipse cx="200" cy="138" rx="162" ry="48" fill="#fff"/><ellipse cx="200" cy="138" rx="150" ry="41" fill="url(#ic)"/><path d="M120 130l22 8-8 12M250 126l-16 12 12 10M160 150l30-6M230 150l26-5" stroke="#6f93b8" stroke-width="1.5" fill="none"/><ellipse cx="205" cy="140" rx="30" ry="11" fill="#3b5a80"/>';if(r==2)s+='<path d="M196 137a9 9 0 0 0 18 0z" fill="#c62f3b"/><circle cx="205" cy="148" r="3" fill="#fff"/>';return s+'</svg>'}
+var i=0,page=document.getElementById("page"),note=document.getElementById("note"),
+back=document.getElementById("back"),next=document.getElementById("next"),count=document.getElementById("count");
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function render(){
+  var p=pages[i],h="",txt=(reads>0&&p.alt)?p.alt:p.text;
+  note.className="note";note.textContent="";
+  if(p.cover){h='<div class="cover fade">'+logo()+'<h1>'+p.title+'</h1><h2>'+p.sub+'</h2><p>'+txt+'</p></div>';}
+  else{
+    h='<div class="fade">'+(p.emoji?'<div class="emoji" aria-hidden="true">'+p.emoji+'</div>':'');
+    if(p.title)h+='<h1>'+p.title+'</h1>';
+    var t=esc(txt).replace(/\[\[(.+?)\|(.+?)\]\]/g,function(m,w,n){return '<a class="link" tabindex="0" role="button" data-n="'+n.replace(/"/g,"&quot;")+'">'+w+'</a>'});
+    h+='<p>'+t+'</p>'+(p.snow?trail():p.pond?(p.pond==2?'<div class="pic"></div>':pond(p.pond)):'')+'</div>';
+  }
+  page.innerHTML=h;
+  count.textContent=i===0?"":i+" / "+(pages.length-1);
+  back.disabled=i===0;
+  next.textContent=p.last?"Read again ↺":(i===0?"Start →":"Next →");
+}
+page.addEventListener("click",function(e){var a=e.target.closest("a.link");if(a){var d=a.getAttribute("data-n");if(d==="@reflect"){var pc=page.querySelector(".pic");if(pc)pc.innerHTML=reflect();note.className="note"}else{note.textContent=d;note.className="note show"}}});
+page.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.classList.contains("link"))e.target.click()});
+var ac,mg,muted=0;
+function aud(){if(!ac){var C=window.AudioContext||window.webkitAudioContext;if(!C)return 0;ac=new C();mg=ac.createGain();mg.gain.value=muted?0:.5;mg.connect(ac.destination)}if(ac.state==="suspended")ac.resume();return 1}
+function tone(f,t,d,v,lp){var o=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain(),fl=ac.createBiquadFilter();o.type=o2.type="sawtooth";o.frequency.value=f*1.26;o2.frequency.value=f*1.26*1.006;fl.type="lowpass";fl.frequency.value=lp;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+Math.min(.25,d/3));g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(fl);o2.connect(fl);fl.connect(g);g.connect(mg);o.start(t);o2.start(t);o.stop(t+d+.05);o2.stop(t+d+.05)}
+function boom(t,v){var o=ac.createOscillator(),g=ac.createGain();o.type="sine";o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(40,t+.4);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.6);o.connect(g);g.connect(mg);o.start(t);o.stop(t+.7)}
+function fanfare(){if(!aud())return;var t=ac.currentTime+.05;tone(73.4,t,1.9,.25,300);boom(t+1.8,.9);[146.8,220,293.7,349.2,440].forEach(function(f){tone(f,t+1.8,2.6,.16,1800)});tone(293.7,t+2.4,.45,.2,1800);tone(440,t+2.9,.45,.2,1800);tone(587.3,t+3.4,1,.2,1800);boom(t+4,.6);boom(t+4.6,.5);[[4,[146.8,174.6,220,293.7]],[5.6,[116.5,174.6,233.1,293.7]],[7.2,[196,233.1,293.7,392]],[8.8,[220,277.2,329.6,440]]].forEach(function(c){c[1].forEach(function(f){tone(f,t+c[0],1.9,.07,900)})})}
+function glitchSound(){if(!aud())return;var t=ac.currentTime,r=ac.sampleRate,n=Math.floor(r*1.8),b=ac.createBuffer(1,n,r),d=b.getChannelData(0),k,s=ac.createBufferSource(),hp=ac.createBiquadFilter(),g=ac.createGain();for(k=0;k<n;k++)d[k]=(Math.random()*2-1)*(Math.random()<.5?1:.35);s.buffer=b;hp.type="highpass";hp.frequency.value=2500;g.gain.setValueAtTime(.35,t);g.gain.linearRampToValueAtTime(.15,t+.5);g.gain.setValueAtTime(.15,t+1.5);g.gain.linearRampToValueAtTime(0,t+1.8);s.connect(hp);hp.connect(g);g.connect(mg);s.start(t);for(k=0;k<26;k++){var c=ac.createBufferSource(),cg=ac.createGain(),st=t+Math.random()*1.5;c.buffer=b;cg.gain.setValueAtTime(.9,st);cg.gain.setValueAtTime(0,st+.003+Math.random()*.01);c.connect(cg);cg.connect(mg);c.start(st,Math.random());c.stop(st+.02)}var o=ac.createOscillator(),og=ac.createGain();o.type="sine";o.frequency.value=1000;og.gain.setValueAtTime(0,t);og.gain.setValueAtTime(.16,t+1);og.gain.setValueAtTime(0,t+1.35);o.connect(og);og.connect(mg);o.start(t);o.stop(t+1.4)}
+var introSeen=0,inIntro=0,navEl=document.querySelector("nav");
+function showIntro(){inIntro=1;navEl.style.display="none";note.className="note";page.innerHTML='<div class="sw"><div class="blue">A long time ago, in a village far, far away…</div><div class="logo2">Pancake<br>Wars</div><div class="crawl"><h3>EPISODE 1<br>THE PANCAKE MENACE</h3><p>It is a dark time in the village. Everybody is being weirdly nice. Somebody made pancakes. Nobody will say why.</p><p>Mina only knows one thing: the pancakes are very good.</p></div></div><a id="wait" class="wait">wait… am I reading a Star Wars story??</a><a id="mute" class="mute">🔊 sound on</a>';setTimeout(function(){var w=document.getElementById("wait");if(w)w.className="wait on"},10400)}
+page.addEventListener("click",function(e){var el=e.target;if(el.id==="mute"){muted=!muted;if(mg)mg.gain.value=muted?0:.5;el.textContent=muted?"🔇 sound off":"🔊 sound on";return}if(el.id==="wait"&&el.classList.contains("on")){el.classList.remove("on");glitchSound();page.innerHTML='<div class="tv"><div class="bars"></div><div class="tvt"><span>ERROR 404</span><small>We’ll be putting you on the actual story in a moment</small></div><div class="nz"></div><div class="roll"></div></div>';setTimeout(function(){inIntro=0;navEl.style.display="flex";i=1;render()},1900)}});
+next.onclick=function(){if(inIntro)return;if(i===0&&!introSeen){introSeen=1;showIntro();fanfare();return}if(pages[i].last){reads++;i=0}else i++;render()};
+back.onclick=function(){if(i>0){i--;render()}};
+document.addEventListener("keydown",function(e){if(e.key==="ArrowRight")next.click();if(e.key==="ArrowLeft")back.click()});
+(function(){var b=document.body,F=["❄","✦","❅","•"],k,s;for(k=0;k<70;k++){s=document.createElement("span");s.className="flake";s.textContent=F[k%4];s.style.left=(k*1.4+Math.random()*1.4)+"%";s.style.fontSize=(10+Math.random()*16)+"px";s.style.animationDuration=(8+Math.random()*10)+"s";s.style.animationDelay=(-Math.random()*14)+"s";b.appendChild(s)}})();
+render();
+</script>
+</body>
+</html>
